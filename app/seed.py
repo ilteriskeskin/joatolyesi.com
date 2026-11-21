@@ -555,8 +555,7 @@ KARATE = [
        "Yan tekme dengesi bu katada kurulur."),
     _k("karate-heian-sandan", "Heian Sandan",
        "20 moves: paired uchi uke, elbows in kiba dachi.",
-       "20 hareket: uchi uke çiftleri, kiba dachi'de dirsekler ve meşhur yavaş dönüşlü "
-       "fumikomi bölümü."),
+       "20 hareket: uchi uke çiftleri, kiba dachi'de dirsekler."),
     _k("karate-heian-yondan", "Heian Yondan",
        "27 moves — the most athletic of the series.",
        "27 hareket: kakiwake uke, mae geri-uraken hızlı kombinasyonu, hiza geri (diz). "
@@ -617,14 +616,13 @@ KARATE = [
        kind="teknik"),
     _k("karate-gyaku-tsuki", "Gyaku tsuki",
        "Reverse punch driven by hip rotation.",
-       "Ters yumruk: ön bacak sabit, arka kalça döner. Karatenin en çok puan getiren "
-       "tekniği.", kind="teknik"),
+       "Ters yumruk: ön bacak sabit, arka kalça döner.", kind="teknik"),
     _k("karate-uraken-uchi", "Uraken uchi",
        "Backfist snap from the elbow.",
        "Ters yumruk sırtıyla kamçı vuruş; dirsek menteşe gibi.", kind="teknik"),
     _k("karate-shuto-uchi", "Shuto uchi",
-       "Knife-hand strike, inside and outside paths.",
-       "El kılıcıyla vuruş (boyun hedefli); içten ve dıştan iki hattı da çalış.",
+       "Knife-hand strike.",
+       "El kılıcıyla vuruş (boyun hedefli).",
        kind="teknik"),
     _k("karate-empi", "Empi (hiji ate)",
        "Elbow strikes in four directions.",

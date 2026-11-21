@@ -38,7 +38,7 @@
   {% if content %}
   <section class="kata-section kata-nedir">
     <h2>{{ t.kata_sec_nedir }}</h2>
-    <p>{{ content.nedir }}</p>
+    {% for para in content.nedir.split("\n\n") %}<p>{{ para }}</p>{% endfor %}
   </section>
   {% if content.adimlar %}
   <section class="kata-section kata-steps">

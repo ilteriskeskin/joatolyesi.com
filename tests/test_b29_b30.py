@@ -140,3 +140,19 @@ async def test_sitemap_lists_en_alternates(client):
     assert 'xmlns:xhtml="http://www.w3.org/1999/xhtml"' in r.text
     assert "<loc>https://joatolyesi.com/guide?lang=en</loc>" in r.text
     assert 'hreflang="en" href="https://joatolyesi.com/guide?lang=en"' in r.text
+
+
+def test_b37_second_batch_content_complete():
+    """B-37 ikinci parti: onaylı 5 sayfa TR+EN dolu, ilgili slug'lar katalogda var."""
+    from app.kata_content import CONTENT
+    from app.seed import KARATE
+
+    karate_slugs = {k["slug"] for k in KARATE}
+    for slug in ("karate-gyaku-tsuki", "karate-shuto-uchi", "karate-heian-sandan",
+                 "karate-tekki-shodan", "karate-jion"):
+        for lang in ("tr", "en"):
+            page = CONTENT[slug][lang]
+            assert page["title"] and page["nedir"] and page["adimlar"] and page["sik_hatalar"]
+            assert len(page["meta"]) <= 160
+            assert "[^" not in str(page) and "`" not in str(page)
+        assert set(CONTENT[slug]["tr"]["ilgili"]) <= karate_slugs, slug

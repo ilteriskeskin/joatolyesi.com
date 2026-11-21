@@ -2133,3 +2133,6 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 6px 22px rgba(184, 146
   .challenge-card__actions { flex-direction: column; align-items: stretch; }
   .challenge-card__actions .button { width: 100%; text-align: center; }
 }
+
+/* B-37: çok paragraflı "Nedir" bölümü */
+.kata-nedir p + p { margin-top: 0.85rem; }
