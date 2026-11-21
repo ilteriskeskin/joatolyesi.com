@@ -230,11 +230,11 @@ GUIDE: dict = {
                 "group": {"tr": "7 Suburi", "en": "The 7 suburi"},
                 "items": [
                     {"name": "Ichi no suburi", "detail": {
-                        "tr": "Tam shomen kesişi: kılıç başın üstünde tam açılır, kesiş chudan hizasında durur. Diz-kalça-omuz aynı anda düşer; kol gücüyle kesme. Diğer altı suburi bunun üstüne kurulur — ilk ay sadece bunu çalışmak meşrudur.",
-                        "en": "The full overhead cut; the other six build on it. Spending the first month on this alone is legitimate."}},
-                    {"name": "Ni — Nana no suburi", "detail": {
-                        "tr": "2-7. suburi, ichi'nin üzerine geri çekilme, savuşturma, ardışık kesiş ve tsuki katmanlarını ekler. Her birinin kesin tanımı Iwama çizgisinde videoyla/öğretmenle öğrenilir — kütüphanedeki videolardan takip et; yazılı tarif yanlış alışkanlık oturtur.",
-                        "en": "Suburi 2-7 add stepping, deflection, continuous cuts and thrusts on top of ichi. Learn their exact definitions from the videos in the library — written descriptions build bad habits."}},
+                        "tr": "Hanmi duruştan tek, düz shomen kesişi: tepeden aşağı dikey kesiş. 30 günlük programda ilk hafta yalnız bu suburi'ye ayrılır; önce ichi, sonra sırayla 2-7 eklenir.",
+                        "en": "A single, straight shomen cut (a vertical cut from overhead down), made from hanmi stance. In the 30-day program the first week is spent on this suburi alone; then 2-7 are added in order."}},
+                    {"name": "Ni — Shichi (nana) no suburi", "detail": {
+                        "tr": "Ni: sağ ayakla geri adımda kılıç başın üstüne kalkar, öne adımla düz shomen kesişi. San: geri adımda kılıç kalkıp sağ yana, uyluk hizasına (waki gamae) iner, öne adımla shomen kesişi; bazı dojolar bunu gedan'a geri adımla öğretir. Yon: ilerlerken sağ-sol duruş değiştirerek art arda shomen kesişi. Go: ilerlerken sağa ve sola dönüşümlü, başın yanına yönelen çapraz kesişler. Roku: her kesişin ardından tsuki, sağ ve sol tarafta dönüşümlü. Shichi (nana): sağ duruşta kesiş, öne adımla sol duruşta tsuki; ilerleyerek tekrarlanır. Kaynaklar ayrıntıda ayrışabilir; öğrendiğin çizgiyi izle. Bir hareketi henüz hocandan öğrenmediysen önce ona danış.",
+                        "en": "Ni: step back with the right foot as the sword rises overhead, then step forward with a straight shomen cut. San: step back, raise the sword and lower it to the right side at thigh height (waki gamae), step forward with a shomen cut; some dojos teach it to gedan on the step back. Yon: advancing, switching between right and left stance, with continuous shomen cuts. Go: advancing, alternating right and left diagonal cuts aimed at the side of the head. Roku: a thrust (tsuki) after every cut, repeated alternately on the right and left. Shichi (nana): cut in the right stance, then step forward and thrust (tsuki) in the left stance, repeated while advancing. Sources can differ in detail; follow the line you were taught. If you haven't learned a movement from a teacher yet, ask yours first."}},
                 ],
             },
             {
