@@ -22,6 +22,7 @@ Ekip bu dosyayı **okur**, rakam uydurmaz. Bir hafta boşsa PO raporda ister.
 | 2026-11-02 (DB) | — | — | — | — | — | 1 | 1 | weekly_metrics.py (2026-11-11 çalıştırıldı): yeni kayıt 1, ilk seansa 0/1, 24s içinde 0/1; D7 n=0. Toplam 11 kullanıcı, 21 pratik kaydı. |
 | 2026-10-26 (DB, yeniden) | — | — | — | — | — | 0 | 1 | 2026-11-11 yeniden çalıştırma: aktif 1, toplam 20 kayıt (ilk ölçümde 0 / 19; sonradan geriye tarihli kayıt girilmiş olabilir). |
 | 2026-11-02 (başlangıç) | 40 | 38 | 20 sn | 17 | ~5 | ? | ? | Geri gelen kullanıcı ≈ 0. Ashburn/Altoona/San Jose/Dublin büyük ihtimalle bot veya veri merkezi. "Pratik" sayfası 3 kullanıcı. |
+| 2026-11-21 (GA+GSC, son 28 gün) | 129 (önceki 28g: 42, +%207) | 126 (37) | 16 sn (37 sn) | 20 oturum (24) | Organic Social 39 oturum (12) | GA sign_up: 4 kullanıcı | GA practice_logged: 5 kullanıcı, 26 olay | Oturum 161 (63). Etkileşimli oturum 65 (24). Unassigned 25 oturum (program/daily_kata/dashboard kaynaklı geri dönüşler). GSC: tıklama 13 (8), gösterim 1.700 (1.320), TO %0,8 (%0,6), ort. konum 12,4 (8,8). Blog: 6 görüntüleme. GA "Önemli faaliyetler" 0: key event işaretlenmemiş. China/Ashburn kaynaklı bir kısım bot olabilir. Ekip (Claude) GA4/GSC'den okudu. |
 
 ## Başlangıç notları (2026-11-02, son 28 gün GA4)
 
