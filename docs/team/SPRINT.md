@@ -1,13 +1,10 @@
-# Aktif Sprint — 2026-11-20
+# Aktif Sprint — 2026-11-21
 
-Dal: `team/sprint-2026-11-20` (`team/sprint-2026-11-19` üstünden; o dal merge bekliyor). Push, deploy ve prod erişimi yok, `.env` okunmaz.
+Dal: `team/sprint-2026-11-21` (`origin/main`'den; önceki sprint dalları merge edildi). Push, deploy ve prod erişimi yok, `.env` okunmaz.
 Planı orkestratör yazdı (kullanım tasarrufu).
 
-Test ortamı hâlâ yok (`.venv`'de pytest yok), bu yüzden B-41a-2 yaması beklemede ve bugün kod işi açılmadı.
-
-## İş 1: B-39 adım 2-3 — karate/tkd video adayları, ilk 15 sayfa — `growth-marketer` → `fact-checker`
-Admin listesi gelmediği için "video yok" varsayıldı. Sayfa sırası `marketing/2026-11-12-gsc-analizi.md` gösterimlerine göre.
-Çıktı: `docs/team/marketing/2026-11-20-b39-video-adaylari.md`. İlteriş onayı olmadan seed'e girmez.
+## İş 1: B-41a-3 — bokken rehberi "7 Suburi" kartları — `content-writer` → `fact-checker` → kod → `qa-reviewer`
+`app/guide_content.py` içindeki iki kart, onaylı belgelerle (`verified/2026-11-15-30-gun-bokken-programi.md`, `verified/2026-11-18-bokken-suburi-en.md`) uyumlu hâle getirilecek.
 
 ## Sonuç
-15 slug'ın 7'sinde aday bulundu. Fact-checker yedisini de reddetti: kanalların kaynağı doğrulanamadı (6'sı ShotokanTV, 1'i JKA Perlis kanalındaki yeniden yükleme). Seed'e girecek video yok. Sonraki tur yalnız resmî JKA/ulusal federasyon ya da World Taekwondo/Kukkiwon kanallarında arama yapacak.
+Fact-checker: ONAY (iki küçük TR düzeltmesiyle). Metin koda birebir girdi. QA: GEÇTİ (6/6 metin birebir aynı; pytest 45 geçti, 120 atlandı çünkü test Postgres'i çalışmıyordu). Commit `5aae385`.
