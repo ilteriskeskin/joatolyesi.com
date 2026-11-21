@@ -12,8 +12,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Joryu">
-  <link rel="canonical" href="https://joatolyesi.com{{ request.url.path }}">
-  <link rel="alternate" hreflang="tr" href="https://joatolyesi.com{{ request.url.path }}?lang=tr">
+  {# SEO: ?lang=en kendi canonical'ını taşır; TR ve x-default parametresiz URL'dir.
+     Eskiden EN sayfanın canonical'ı TR'yi gösteriyordu, hreflang ile çelişiyordu. #}
+  <link rel="canonical" href="https://joatolyesi.com{{ request.url.path }}{% if request.query_params.get('lang') == 'en' %}?lang=en{% endif %}">
+  <link rel="alternate" hreflang="tr" href="https://joatolyesi.com{{ request.url.path }}">
   <link rel="alternate" hreflang="en" href="https://joatolyesi.com{{ request.url.path }}?lang=en">
   <link rel="alternate" hreflang="x-default" href="https://joatolyesi.com{{ request.url.path }}">
 {% block og %}

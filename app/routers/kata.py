@@ -162,10 +162,19 @@ async def kata_quick_log(
     # İlk seans kartından gelen kayıt dashboard'a döner (seri hemen görünür);
     # geçersiz source sessizce yok sayılır
     first_session = source == "first_session" and source in PRACTICE_SOURCES
-    target = "/app?logged=1" if first_session else f"/kata/{slug}?logged=1"
+    # Haftanın meydan okuması kartından gelen kayıt kartın olduğu yere döner (B-29)
+    challenge = source == "challenge"
+    if first_session:
+        target = "/app?logged=1"
+    elif challenge:
+        target = "/app?logged=1#challenge"
+    else:
+        target = f"/kata/{slug}?logged=1"
     response = RedirectResponse(target, status_code=303)
     # GA4 practice_logged: ?logged=1 yenilense de olay yalnız bir kez gider
-    params = practice_logged_params(kata.discipline, minutes, "first_session" if first_session else "kata")
+    params = practice_logged_params(
+        kata.discipline, minutes, "first_session" if first_session else "challenge" if challenge else "kata"
+    )
     if params:
         set_pending_event(response, "practice_logged", params)
     return response

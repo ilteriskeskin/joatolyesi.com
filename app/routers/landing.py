@@ -68,13 +68,28 @@ async def sitemap(db: AsyncSession = Depends(get_db)):
         paths += list(lastmod)
     else:
         lastmod = {}
+    # Her sayfa TR (parametresiz) ve EN (?lang=en) olarak, karşılıklı hreflang ile listelenir;
+    # base.html'deki canonical/hreflang ile aynı kural (EN URL'leri GSC'de ayrı sayfa olarak görünüyordu).
+    def entry(loc: str, p: str) -> str:
+        tr, en = escape(settings.base_url + p), escape(settings.base_url + p + "?lang=en")
+        return (
+            f"<url><loc>{loc}</loc>"
+            + (f"<lastmod>{lastmod[p]}</lastmod>" if p in lastmod else "")
+            + f'<xhtml:link rel="alternate" hreflang="tr" href="{tr}"/>'
+            + f'<xhtml:link rel="alternate" hreflang="en" href="{en}"/>'
+            + f'<xhtml:link rel="alternate" hreflang="x-default" href="{tr}"/>'
+            + "</url>"
+        )
+
     urls = "".join(
-        f"<url><loc>{escape(settings.base_url + p)}</loc>"
-        + (f"<lastmod>{lastmod[p]}</lastmod>" if p in lastmod else "")
-        + "</url>"
+        entry(escape(settings.base_url + p), p) + entry(escape(settings.base_url + p + "?lang=en"), p)
         for p in paths
     )
-    xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
+        f"{urls}</urlset>"
+    )
     return Response(xml, media_type="application/xml")
 
 

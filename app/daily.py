@@ -31,11 +31,16 @@ def choose_daily_kata(katas: list[Kata], user: User, today: date) -> Kata | None
     return pool[int(digest, 16) % len(pool)]
 
 
-async def pick_daily_kata(db: AsyncSession, user: User, today: date) -> Kata | None:
+async def load_kata_pool(db: AsyncSession, user: User) -> list[Kata]:
+    """Kullanıcının branşı + aikijo yedeği; günün tekniği ve haftanın meydan okuması
+    aynı listeyi paylaşır (dashboard'da tek sorgu)."""
     stmt = select(Kata).where(
         Kata.discipline.in_({user.discipline, FALLBACK_DISCIPLINE} & set(SELECTABLE_DISCIPLINES))
     )
     if settings.pro_enabled:
         stmt = stmt.where(Kata.is_free)
-    katas = list((await db.execute(stmt)).scalars().all())
-    return choose_daily_kata(katas, user, today)
+    return list((await db.execute(stmt)).scalars().all())
+
+
+async def pick_daily_kata(db: AsyncSession, user: User, today: date) -> Kata | None:
+    return choose_daily_kata(await load_kata_pool(db, user), user, today)

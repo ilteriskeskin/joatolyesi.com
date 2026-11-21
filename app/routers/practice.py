@@ -9,8 +9,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.analytics import practice_logged_params
+from app.community import following_feed, weekly_challenge
 from app.config import settings
-from app.daily import pick_daily_kata
+from app.daily import choose_daily_kata, load_kata_pool
 from app.tips_content import pick_daily_tip
 from app.constants import SELECTABLE_DISCIPLINES
 from app.db import get_db
@@ -164,11 +165,14 @@ async def dashboard_context(db: AsyncSession, user: User, request: Request | Non
     )
 
     today = datetime.now(UTC).date()
+    kata_pool = await load_kata_pool(db, user)
     return {
+        "challenge": await weekly_challenge(db, user, today, katas=kata_pool),
+        "feed": await following_feed(db, user, today),
         "first_session_card": first_session_card,
         "show_push_prompt": await _has_practice_log(db, user),
         "show_reminder_card": await _show_reminder_card(db, user, request),
-        "daily_kata": await pick_daily_kata(db, user, today),
+        "daily_kata": choose_daily_kata(kata_pool, user, today),
         "daily_tip": pick_daily_tip(today),
         "streak_last_day": sinfo["last_day"],
         "streak_last_day_freeze": sinfo["last_day_freeze"],

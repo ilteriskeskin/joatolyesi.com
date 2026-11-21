@@ -1,0 +1,68 @@
+{# Haftanın meydan okuması (B-29) + takip akışı (B-30). Bağlam: challenge, feed. #}
+{% if challenge %}
+{% set c = challenge %}
+<section class="card challenge-card" id="challenge" aria-labelledby="challenge-title">
+  <span class="card-label">{{ t.challenge_label }}</span>
+  <h2 id="challenge-title" class="challenge-card__title">
+    <a href="/kata/{{ c.kata.slug }}">{{ c.kata.title_en if lang == 'en' else c.kata.title_tr }}</a>
+  </h2>
+  <p class="muted">{{ t.challenge_goal.format(n=c.goal) }}</p>
+  <div class="challenge-progress" role="img" aria-label="{{ t.challenge_progress.format(done=c.done, goal=c.goal) }}">
+    {% for i in range(c.goal) %}
+    <span class="challenge-progress__dot{% if i < c.done %} is-done{% endif %}"></span>
+    {% endfor %}
+    <span class="challenge-progress__text">{{ t.challenge_progress.format(done=c.done, goal=c.goal) }}</span>
+  </div>
+  {% if c.complete %}
+  <p class="form-message form-message--success">{{ t.challenge_complete }}</p>
+  {% elif c.goal - c.done > c.days_left + (0 if c.logged_today else 1) %}
+  <p class="muted challenge-card__hint">{{ t.challenge_next_week }}</p>
+  {% endif %}
+  <div class="challenge-card__actions">
+    {% if c.logged_today %}
+    <p class="form-message form-message--success">{{ t.challenge_logged_today }}</p>
+    {% elif not c.complete %}
+    <form method="post" action="/kata/{{ c.kata.slug }}/log">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="minutes" value="10">
+      <input type="hidden" name="source" value="challenge">
+      <button type="submit" class="button">{{ t.kata_log_button }}</button>
+    </form>
+    {% endif %}
+    <a class="button button--outline" href="/kata/{{ c.kata.slug }}">{{ t.daily_kata_page }}</a>
+  </div>
+  {% if c.participants %}
+  <p class="challenge-card__people muted">
+    {{ t.challenge_participants.format(n=c.participants) }}{% if c.public_names %}:
+    {% for name in c.public_names %}<a href="/u/{{ name }}">@{{ name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}
+  </p>
+  {% else %}
+  <p class="challenge-card__people muted">{{ t.challenge_first }}</p>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if feed %}
+<section class="card feed-card" aria-labelledby="feed-title">
+  <span class="card-label" id="feed-title">{{ t.feed_label }}</span>
+  {% if feed.people %}
+  <ul class="feed-list">
+    {% for item in feed.people %}
+    {% set u = item.user %}
+    <li class="feed-list__item">
+      <a class="feed-list__name" href="/u/{{ u.username }}">{{ u.display_name or ('@' ~ u.username) }}</a>
+      <span class="muted">
+        {% if item.days_ago == 0 %}{{ t.feed_today }}{% elif item.days_ago == 1 %}{{ t.feed_yesterday }}{% else %}{{ t.feed_days_ago.format(n=item.days_ago) }}{% endif %}
+        · {{ t.feed_week_days.format(n=item.days) }}
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% elif feed.follows %}
+  <p class="muted">{{ t.feed_quiet }}</p>
+  {% else %}
+  <p class="muted">{{ t.feed_empty }}</p>
+  {% endif %}
+  <a class="link-button" href="/practitioners">{{ t.feed_discover }}</a>
+</section>
+{% endif %}
