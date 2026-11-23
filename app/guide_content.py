@@ -180,6 +180,17 @@ GUIDE: dict = {
     # ------------------------------------------------------------------ BOKKEN (AIKI-KEN)
     "bokken": {
         "has_kata": True,
+        # B-37: fact-checker onaylı SEO title/meta (docs/team/content/verified/2026-11-23-b37-rehber-title-meta.md)
+        "seo": {
+            "title": {
+                "tr": "Bokken Suburi Nasıl Çalışılır? 12 Haftalık Program | Joryu",
+                "en": "Bokken Suburi: 7 Suburi, Kamae, 12-Week Plan | Joryu",
+            },
+            "description": {
+                "tr": "Bokken nedir, suburi nasıl çalışılır? Iwama aiki-ken'in 7 suburisi ve happo giri, 5 temel kamae; tek başına çalışanlar için 12 haftalık program.",
+                "en": "How to start with a bokken: the 7 suburi of Iwama aiki-ken, happo giri and five basic kamae, plus a 12-week plan for solo practice. Grip tips included.",
+            },
+        },
         "intro": {
             "tr": (
                 "Aiki-ken, aikidonun bokken (tahta kılıç) çalışmasıdır; Iwama "
@@ -451,6 +462,17 @@ GUIDE: dict = {
     # ------------------------------------------------------------------ KENDO
     "kendo": {
         "has_kata": True,
+        # B-37: fact-checker onaylı SEO title/meta (docs/team/content/verified/2026-11-23-b37-rehber-title-meta.md)
+        "seo": {
+            "title": {
+                "tr": "Kendo Suburi ve Nihon Kendo Kata Rehberi | Joryu",
+                "en": "Kendo Suburi and Nihon Kendo Kata Guide | Joryu",
+            },
+            "description": {
+                "tr": "Kendo nedir? Tek başına çalışılan suburi, ashi sabaki ve kirikaeshi ile Nihon Kendo Kata özetleri; günde 100 suburilik solo çalışma programı.",
+                "en": "What is kendo? Solo suburi, footwork and kirikaeshi, short summaries of the Nihon Kendo Kata and a daily routine of 100 suburi.",
+            },
+        },
         "intro": {
             "tr": (
                 "Kendo modern kılıç sporu ve yoludur; müsabaka shinai (bambu "
@@ -691,6 +713,17 @@ GUIDE: dict = {
     # ------------------------------------------------------------------ TAEKWONDO
     "taekwondo": {
         "has_kata": True,
+        # B-37: fact-checker onaylı SEO title/meta (docs/team/content/verified/2026-11-23-b37-rehber-title-meta.md)
+        "seo": {
+            "title": {
+                "tr": "Taegeuk 1-8 Poomsae Listesi ve Rehberi | Joryu",
+                "en": "Taegeuk Poomsae List: Taegeuk 1-8 Guide | Joryu",
+            },
+            "description": {
+                "tr": "Taegeuk 1'den 8'e poomsae'ler sırasıyla: her formun öne çıkan teknikleri, tekme ve duruş sözlüğü, tek başına çalışmak için günlük program.",
+                "en": "Kukkiwon's colour-belt poomsae in order, Taegeuk 1-8: key techniques of each form, kicks and stances, and a daily solo practice plan.",
+            },
+        },
         "intro": {
             "tr": (
                 "Taekwondoda kata karşılığı poomsae'dir; Kukkiwon (WT) "

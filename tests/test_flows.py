@@ -182,6 +182,19 @@ async def test_guide_public_and_complete(client):
     assert "404" in r.text or r.status_code == 200  # 404 sablonu
 
 
+async def test_guide_seo_title_meta_b37(client):
+    # onaylı SEO metni: TR varsayılan, ?lang=en EN; seo'suz rehber eski başlığı korur
+    tr = await client.get("/guide/kendo")
+    assert "<title>Kendo Suburi ve Nihon Kendo Kata Rehberi | Joryu</title>" in tr.text
+    assert 'content="Kendo nedir? Tek başına çalışılan suburi' in tr.text
+    en = await client.get("/guide/kendo?lang=en")
+    assert "<title>Kendo Suburi and Nihon Kendo Kata Guide | Joryu</title>" in en.text
+    assert 'content="What is kendo? Solo suburi' in en.text
+    assert 'og:title" content="Kendo Suburi and Nihon Kendo Kata Guide | Joryu"' in en.text
+    old = await client.get("/guide/aikijo")
+    assert " — Joryu</title>" in old.text and "| Joryu</title>" not in old.text
+
+
 async def test_kata_quick_log_and_weekly_card(client):
     email, username = f"{unique('k')}@test.com", unique("kata")
     await register(client, email, username)
