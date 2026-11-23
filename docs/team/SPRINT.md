@@ -1,11 +1,11 @@
-# Aktif Sprint — 2026-11-22
+# Aktif Sprint — 2026-11-23
 
-Dal: `team/sprint-2026-11-22` (`origin/main`'den; önceki sprint dalları merge edildi). Push, deploy ve prod erişimi yok, `.env` okunmaz.
+Dal: `team/sprint-2026-11-23` (`team/sprint-2026-11-22` üstünden; o dal henüz merge edilmedi). Push, deploy ve prod erişimi yok, `.env` okunmaz.
 Planı orkestratör yazdı (kullanım tasarrufu).
 
-## İş 1: B-37 üçüncü parti — `karate-heian-godan` (TR+EN) — `content-writer` → `fact-checker` → `developer` → `qa-reviewer`
-GSC listesinde 70 gösterim, B-37'nin kalan 6 sayfasından şablonu hazır tek kata sayfası. İkinci partideki Heian Sandan düzeni (`app/kata_content.py`) izlenir. Seed'deki kısa açıklama kaynaksız ifade içeriyorsa yalnız silinir.
-Hipotez: soruya cevap veren title/meta + dolu sayfa TO'yu artırır. Ölçüt: 4 hafta sonra sayfanın TO'su (GSC).
+## İş 1: B-37 dördüncü parti — `/guide/bokken`, `/guide/kendo`, `/guide/taekwondo` title/meta (TR+EN) — `content-writer` → `fact-checker` → `developer` → `qa-reviewer`
+Üç rehber zaten dolu (program, kata, teknik, ipucu); eksik olan soruya cevap veren başlık ve açıklama. Şu an başlık "Kendo — Branş Rehberi — Joryu", meta intro'nun kesilmiş hâli. GSC gösterimi: bokken 217, kendo 90, taekwondo 85 (2026-11-12 analizi).
+Hipotez: sorguyla eşleşen title/meta TO'yu artırır. Ölçüt: 4 hafta sonra bu üç sayfanın TO'su (GSC).
 
 ## Sonuç
-Fact-checker: ONAY (düzeltilerek). QA: GEÇTİ (metin birebir; TR adımlarda backtick slug yerine "bkz. Heian Yondan" biçimi, önceki girdilerle aynı). Testler 47 geçti, 125 atlandı (Docker kapalı). Mobil 375px kontrolü yapılamadı. Commit `54aa023`.
+Fact-checker: ONAY (düzeltilerek). QA: GEÇTİ. Testler 47 geçti, 126 atlandı (Docker kapalı; yeni test de atlananlarda). QA şablonu 7 rehber × TR/EN için doğrudan render etti. 375px kontrolü yapılamadı (yalnız head etiketleri değişti). Commit `0b90428`.
