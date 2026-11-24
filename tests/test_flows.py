@@ -182,6 +182,57 @@ async def test_guide_public_and_complete(client):
     assert "404" in r.text or r.status_code == 200  # 404 sablonu
 
 
+async def test_guide_seo_title_meta_b37(client):
+    # onaylı SEO metni: TR varsayılan, ?lang=en EN; seo'suz rehber eski başlığı korur
+    tr = await client.get("/guide/kendo")
+    assert "<title>Kendo Suburi ve Nihon Kendo Kata Rehberi | Joryu</title>" in tr.text
+    assert 'content="Kendo nedir? Tek başına çalışılan suburi' in tr.text
+    en = await client.get("/guide/kendo?lang=en")
+    assert "<title>Kendo Suburi and Nihon Kendo Kata Guide | Joryu</title>" in en.text
+    assert 'content="What is kendo? Solo suburi' in en.text
+    assert 'og:title" content="Kendo Suburi and Nihon Kendo Kata Guide | Joryu"' in en.text
+    old = await client.get("/guide/aikijo")
+    assert " — Joryu</title>" in old.text and "| Joryu</title>" not in old.text
+
+
+async def test_blog_seo_override_b37(client):
+    from app.routers.blog import BLOG_SEO, _SLUG_SUFFIX, _slugify
+
+    jo_title = "Jo Nedir? Dört Şeftali Ağacından Dojoya"
+    assert _SLUG_SUFFIX.sub("", _slugify(jo_title)) in BLOG_SEO
+    seo = BLOG_SEO["jo-nedir-dort-seftali-agacindan-dojoya"]
+    assert len(seo["title"]) <= 60 and len(seo["description"]) <= 155
+    body = "Jo üzerine uzun bir yazı gövdesi, gövde cümlesi. " * 6
+
+    # takım (demo) hesabının yazısı: override uygulanır, h1 ve headline yazı başlığında kalır
+    demo_email, demo_user = f"{unique('d')}@demo.joatolyesi.com", unique("demoyazar")
+    await register(client, demo_email, demo_user)
+    csrf = await get_csrf(client, "/blog/yeni")
+    r = await client.post("/blog/yeni", data={"title": jo_title, "body": body, "discipline": "aikijo", "csrf_token": csrf})
+    slug = r.headers["location"].split("/blog/")[1]
+    r = await client.get(f"/blog/{slug}?lang=tr")
+    assert "<title>Jo Nedir? Jo Sopasının Uzunluğu, Hikâyesi ve Seçimi | Joryu</title>" in r.text
+    assert 'content="Jo nedir? Yaklaşık 128 cm&#39;lik düz Japon sopası jo&#39;nun kısa tarihi' in r.text
+    assert 'og:title" content="Jo Nedir? Jo Sopasının Uzunluğu, Hikâyesi ve Seçimi | Joryu"' in r.text
+    assert 'og:description" content="Jo nedir? Yaklaşık 128 cm' in r.text
+    assert f"<h1>{jo_title}</h1>" in r.text
+    article = next(b for b in jsonld_blocks(r.text) if b["@type"] == "Article")
+    assert article["headline"] == jo_title
+    assert article["description"] == seo["description"]
+
+    # aynı başlığı yazan sıradan kullanıcı: override yok, eski biçim
+    from app.main import app as _app
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=_app), base_url="http://test") as other:
+        await register(other, f"{unique('u')}@test.com", unique("sradan"))
+        csrf = await get_csrf(other, "/blog/yeni")
+        r = await other.post("/blog/yeni", data={"title": jo_title, "body": body, "csrf_token": csrf})
+        slug2 = r.headers["location"].split("/blog/")[1]
+        r = await other.get(f"/blog/{slug2}?lang=tr")
+    assert f"<title>{jo_title} — Joryu</title>" in r.text
+    assert "| Joryu</title>" not in r.text
+    assert 'content="Jo üzerine uzun' in r.text
+
+
 async def test_kata_quick_log_and_weekly_card(client):
     email, username = f"{unique('k')}@test.com", unique("kata")
     await register(client, email, username)

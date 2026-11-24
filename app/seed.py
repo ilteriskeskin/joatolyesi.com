@@ -562,8 +562,7 @@ KARATE = [
        "Serinin en atletik katası."),
     _k("karate-heian-godan", "Heian Godan",
        "23 moves with the jump — the series finale.",
-       "23 hareket: mizu nagare kamae, sıçrama (tobi) ve zemin geçişi. Heian serisinin "
-       "finali."),
+       "23 hareket: mizu nagare kamae, sıçrama (tobi). Heian serisinin finali."),
     _k("karate-tekki-shodan", "Tekki Shodan",
        "29 moves entirely in horse stance on a single line — ideal for small spaces.",
        "29 hareket, tamamı kiba dachi'de ve tek çizgi üzerinde (I embusen). Kalça gücü "

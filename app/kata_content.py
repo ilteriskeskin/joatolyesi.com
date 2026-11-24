@@ -296,6 +296,46 @@ CONTENT: dict[str, dict[str, dict]] = {
             ],
         },
     },
+    "karate-heian-godan": {
+        "tr": {
+            "title": "Heian Godan nedir, nasıl çalışılır?",
+            "meta": "Heian Godan, Shotokan'ın 23 hareketli beşinci ve son Heian katasıdır. Sıçrama (tobi), kosa dachi'ye iniş, kiai ve çalışma önerisi bu rehberde.",
+            "nedir": "Heian Godan, Shotokan'daki beş Heian katasının beşincisi ve serinin sonuncusudur. Adı \"barışçıl zihin, beşinci seviye\" diye çevrilir. JKA el kitabı ve kulüp kaynakları kataya 23 hareket verir. Heian serisinin finali olarak, Tekki Shodan'dan önce gelir.\n\nKatanın en bilinen özelliği sıçramasıdır (tobi). Martial Way onu sıçrama içeren ilk Shotokan katası olarak anar; André Bertel de sıçramayı Shotokan katalarındaki ilk yüksek sıçrama diye tarif eder. Bertel, Martial Way ve Kanzenki sıçramanın kosa dachi'de bittiğini yazar. JKA el kitabı kosa dachi için genel bir kural verir: sıçramadan ya da atlayarak ilerlemeden sonra bir bacakla öne inilir, hemen ardından arka ayak öndekinin arkasına konur. Ağırlık iniş anında iki ayağa yayılırsa denge kaybedilebilir.\n\nKatada iki kiai vardır. Kaynaklar bunları farklı hareketlere koyar, bu yüzden kiai noktalarını hocanın öğrettiği sıraya göre öğren. Öne çıkan tekniklerden bazıları morote uke, juji uke, nagashi uke ve mikazuki geri'dir. Bertel ve Martial Way, katanın başındaki mizu nagare no kamae duruşunu da anar.\n\nKısa tarih: Heian katalarının eski adı Pinan'dır. JKA el kitabı Heian serisini \"sonraki 15 kataya köprü\" diye tarif eder. Pinan katalarını Yasutsune Itosu düzenlemiştir. Bunları sıfırdan mı yarattığı, yoksa Channan gibi daha eski bir katadan mı türettiği belli değildir. Funakoshi adı \"Heian\" olarak değiştirdi ve ilk iki katanın sırasını değiştirdi. Godan iki adlandırmada da beşincidir.\n\nBu sayfa Shotokan sürümünü anlatır. Başka ekolden geliyorsan ya da sıra farklıysa hocanın tarifini izle.",
+            "adimlar": [
+                "Heian Yondan'ı oturtmadan başlama. Godan seride ondan sonra gelir, bkz. Heian Yondan.",
+                "Sıçramayı bütün kataya ekleme. Önce yalnız inişi çalış: kosa dachi'de arka ayağı öndekinin arkasına koy, ağırlığı iki ayağa yaymadan.",
+                "Duruş geçişleri için zenkutsu dachi sayfasına bak. Ağrı olursa dur, hocana danış.",
+            ],
+            "sik_hatalar": [
+                "Kosa dachi'ye inerken ağırlığı iki ayağa yaymak, dengeyi kaybetmek.",
+            ],
+            "ilgili": [
+                "karate-heian-yondan",
+                "karate-heian-sandan",
+                "karate-tekki-shodan",
+                "karate-zenkutsu-dachi",
+            ],
+        },
+        "en": {
+            "title": "Heian Godan: what it is and how to practise it",
+            "meta": "Heian Godan is the fifth and final Shotokan Heian kata, 23 moves. The jump (tobi), landing in kosa dachi, kiai and practice tips.",
+            "nedir": "Heian Godan is the fifth and last of the five Shotokan Heian kata; the name is translated \"peaceful mind, fifth level\". The JKA manual and club sources give it 23 moves. As the series finale it comes before Tekki Shodan.\n\nIts best-known feature is the jump (tobi). Martial Way calls it the first Shotokan kata with a jump, and André Bertel describes it as the first high jump in the Shotokan kata. Bertel, Martial Way and Kanzenki say the jump ends in kosa dachi. The JKA manual gives a general rule for kosa dachi: after a jump or leaping step you land with one leg forward and place the rear foot behind the front one; landing with weight on both feet can cost you your balance.\n\nThere are two kiai. Sources place them on different moves, so learn the kiai points the way your instructor teaches them. Techniques include morote uke, juji uke, nagashi uke and mikazuki geri. Bertel and Martial Way also mention the mizu nagare no kamae posture at the start of the kata.\n\nShort history: the Heian kata were originally called Pinan, and the JKA manual describes the series as a bridge to the next 15 kata. They were arranged by Yasutsune Itosu; whether he created them or derived them from an older kata such as Channan is unclear. Funakoshi renamed them Heian and swapped the first two. Godan is fifth under both names.\n\nThis page describes the Shotokan version. If you train in another style or your order differs, follow your instructor.",
+            "adimlar": [
+                "Learn Heian Yondan first; Godan comes after it (see Heian Yondan).",
+                "Do not add the jump to the whole kata at first. Drill the landing alone: rear foot behind the front foot in kosa dachi, weight not spread over both feet.",
+                "See zenkutsu dachi for stance transitions. Stop if anything hurts and ask your instructor.",
+            ],
+            "sik_hatalar": [
+                "Landing in kosa dachi with weight on both feet and losing balance.",
+            ],
+            "ilgili": [
+                "karate-heian-yondan",
+                "karate-heian-sandan",
+                "karate-tekki-shodan",
+                "karate-zenkutsu-dachi",
+            ],
+        },
+    },
     "karate-tekki-shodan": {
         "tr": {
             "title": "Tekki Shodan nedir, nasıl çalışılır?",

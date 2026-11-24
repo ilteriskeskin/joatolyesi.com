@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_jsonld.html" import breadcrumb %}
-{% block title %}{{ t["discipline_" ~ d] }} — {{ t.guide_title }} — Joryu{% endblock %}
-{% block meta_description %}{{ (g.intro[lang] if lang in g.intro else g.intro.tr) | truncate(155) }}{% endblock %}
+{% block title %}{% if g.seo %}{{ g.seo.title[lang] if lang in g.seo.title else g.seo.title.tr }}{% else %}{{ t["discipline_" ~ d] }} — {{ t.guide_title }} — Joryu{% endif %}{% endblock %}
+{% block meta_description %}{% if g.seo %}{{ g.seo.description[lang] if lang in g.seo.description else g.seo.description.tr }}{% else %}{{ (g.intro[lang] if lang in g.intro else g.intro.tr) | truncate(155) }}{% endif %}{% endblock %}
 {% block jsonld %}
   {{ breadcrumb([
     {"@type": "ListItem", "position": 1, "name": "Joryu", "item": "https://joatolyesi.com/"},
