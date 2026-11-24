@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% from "_jsonld.html" import breadcrumb %}
-{% block title %}{{ post.title }} — Joryu{% endblock %}
-{% block meta_description %}{{ excerpt }}{% endblock %}
+{% block title %}{% if seo %}{{ seo.title }}{% else %}{{ post.title }} — Joryu{% endif %}{% endblock %}
+{% block meta_description %}{{ seo.description if seo else excerpt }}{% endblock %}
 {% block og %}
   <meta property="og:type" content="article">
-  <meta property="og:title" content="{{ post.title }} — Joryu">
-  <meta property="og:description" content="{{ excerpt }}">
+  <meta property="og:title" content="{{ seo.title if seo else post.title ~ ' — Joryu' }}">
+  <meta property="og:description" content="{{ seo.description if seo else excerpt }}">
 {% endblock %}
 {% block jsonld %}
   {% set author_demo = is_demo_user(post.author) %}
@@ -13,7 +13,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": post.title | truncate(110, True, ""),
-    "description": excerpt,
+    "description": seo.description if seo else excerpt,
     "datePublished": post.created_at.isoformat(),
     "mainEntityOfPage": "https://joatolyesi.com/blog/" ~ post.slug,
     "author": {

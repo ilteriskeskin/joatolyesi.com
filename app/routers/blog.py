@@ -11,7 +11,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from app.constants import DISCIPLINES, SELECTABLE_DISCIPLINES
+from app.constants import DISCIPLINES, SELECTABLE_DISCIPLINES, is_demo_user
 from app.db import get_db
 from app.deps import csrf_protect, get_current_user, require_user, waitlist_gate
 from app.guide_content import GUIDE
@@ -30,6 +30,28 @@ def _slugify(title: str) -> str:
     text = text.replace("ı", "i").replace("ğ", "g").replace("ş", "s").replace("ç", "c").replace("ö", "o").replace("ü", "u")
     text = re.sub(r"[^a-z0-9]+", "-", text.encode("ascii", "ignore").decode()).strip("-")
     return f"{text[:60].rstrip('-') or 'yazi'}-{uuid.uuid4().hex[:6]}"
+
+
+# B-37: fact-checker onaylı SEO title/meta (docs/team/content/verified/2026-11-24-b37-jo-blog-title-meta.md).
+# Anahtar: _slugify çıktısından rastgele son ek (-xxxxxx) atılmış taban slug. Yalnız ekibin
+# (demo hesap) seed yazılarına uygulanır; h1 ve JSON-LD headline yazı başlığında kalır.
+BLOG_SEO: dict[str, dict[str, str]] = {
+    "jo-nedir-dort-seftali-agacindan-dojoya": {
+        "title": "Jo Nedir? Jo Sopasının Uzunluğu, Hikâyesi ve Seçimi | Joryu",
+        "description": (
+            "Jo nedir? Yaklaşık 128 cm'lik düz Japon sopası jo'nun kısa tarihi, jodo ve aiki-jo "
+            "gelenekleri; ilk jo'nuzu seçerken uzunluk, ağaç ve çap."
+        ),
+    },
+}
+
+_SLUG_SUFFIX = re.compile(r"-[0-9a-f]{6}$")
+
+
+def _blog_seo(post: Post) -> dict[str, str] | None:
+    if not is_demo_user(post.author):
+        return None
+    return BLOG_SEO.get(_SLUG_SUFFIX.sub("", post.slug))
 
 
 @router.get("/blog", response_class=HTMLResponse)
@@ -107,7 +129,7 @@ async def blog_read(
     return render(request, "blog_post.html", user=user, post=post,
                   body_html=render_markdown(post.body),
                   excerpt=markdown_excerpt(post.body, 150), is_owner=is_owner,
-                  guide_available=post.discipline in GUIDE,
+                  guide_available=post.discipline in GUIDE, seo=_blog_seo(post),
                   kata_link_available=post.discipline in SELECTABLE_DISCIPLINES)
 
 
