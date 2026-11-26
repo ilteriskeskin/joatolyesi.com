@@ -2,7 +2,7 @@
 type: kata
 target: app/guide_content.py#karate.kata["Taikyoku Shodan"].steps (satır 7-8, TR+EN)
 discipline: karate
-status: draft
+status: applied (2026-11-26)
 ---
 
 # Taikyoku Shodan dökümü: yön düzeltmesi

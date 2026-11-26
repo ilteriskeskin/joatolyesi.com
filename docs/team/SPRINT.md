@@ -1,11 +1,11 @@
-# Aktif Sprint — 2026-11-25
+# Aktif Sprint — 2026-11-26
 
-Dal: `team/sprint-2026-11-25` (`main`'den; 11-22/23/24 dalları merge edildi). Push, deploy ve prod erişimi yok, `.env` okunmaz.
+Dal: `team/sprint-2026-11-26` (`team/sprint-2026-11-25` üstünden zincirlendi; o dal henüz merge edilmedi). Push, deploy ve prod erişimi yok, `.env` okunmaz.
 Planı orkestratör yazdı (kullanım tasarrufu).
 
-## İş 1: B-41b — 30 günlük karate programı içeriği (TR) — `content-writer` → `fact-checker`
-B-41'de bokken tamamlandı; sıradaki branş karate (GSC gösterimlerinin büyük kısmı karate/taekwondo). Bu sprint yalnız içerik: taslak → doğrulama → `content/verified/`. Kod (program seed + `/programs` listesi) sonraki sprint.
-Hipotez: karate sayfalarına gelen arama trafiğine somut, ücretsiz bir 30 günlük hedef sunulursa karate kayıtları ve `program_enroll` artar. Ölçüt: yayından 4 hafta sonra karate programı `program_enroll` sayısı.
+## İş 1: B-42 — Taikyoku Shodan yön hatası (canlı) — developer → qa-reviewer
+Rehberde 7-8. adım yönleri ters (batı↔doğu, TR+EN); gedan barai için "her katanın ilk hareketi" aşırı genelleme. Düzeltme fact-checker tarafından 2026-11-25'te onaylandı.
+Hipotez: yanlış yön tarifi yeni başlayanın katayı yanlış ezberlemesine yol açar; güvenilirlik büyümenin önkoşulu. Ölçüt: yok (doğruluk düzeltmesi).
 
 ## Sonuç
-Fact-checker: ONAY (düzelterek) → `content/verified/2026-11-25-30-gun-karate-programi.md`. Taikyoku Shodan 20 hareket / kiai 8-16 doğrulandı; kaynaksız ölçüler çıkarıldı. Yan bulgu: canlı rehberde Taikyoku Shodan 7-8. satır yönleri ters (B-42). Kod değişikliği yok, QA gerekmedi.
+`app/guide_content.py` 5 satır düzeltildi. Testler 47 geçti / 127 atlandı. QA: GEÇTİ (yön dizisi kuzey → batı → doğu → kuzey → doğu → batı → güney → batı tutarlı).
