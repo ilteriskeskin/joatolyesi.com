@@ -169,3 +169,11 @@ Doğrusu: satır 7 "270° dön (doğu)", satır 8 "180° (batı)" (EN: east / we
 [^b37]: content/verified/2026-11-13-b37-ilk-5-sayfa.md, kiba dachi bölümü (Martial Way, Flash Mavi, MIT kaynakları; diz yönü çelişkisi).
 
 Açılamayan/kullanılmayan: blackbeltwiki.com/?p=3033 (boş sayfa), iainabernethy.com/node/1788 (içerik yok), tenchikenpo.org/taiksho.html (Ten Chi Kenpo, başlangıçta kiba dachi farkı; Shotokan dışı, kullanılmadı), Hickey Karate Center PDF (Kwanmudo, yön bilgisi yok; yalnız "I" desen adı için bakıldı).
+
+## EN uygulama denetimi 2026-11-27
+- Sonuç: ONAY (düzelterek, yalnız dil). B-41b `app/seed.py` + `app/i18n/strings.py` diff'i bu belgeyle karşılaştırıldı.
+- TR: açıklama, WEEKS, 30 gün odağı, iki şablon ve kata günü (24-27) tekrar ifadesi belgeyle birebir ✅.
+- EN: developer'ın yazdığı tekrar günü şablonu ve normal gün şablonu TR'nin anlamca karşılığı; yeni teknik iddia yok ✅. Gün 29-30 teması "Joining: kihon and kata" ✅.
+- Dil düzeltmesi: "{reps} önerilir" / "{reps} is a suggestion" kata günlerinde bozuk cümle kuruyor ("Katayı ... önerilir", "The kata ... is a suggestion") → "Öneri: {reps};" / "Suggested: {reps};" (anlam değişmez).
+- Yeni UI metinleri (program_for_whom_karate, program_next_kata_link_karate, guide_program_short_link_karate; TR+EN) bokken kalıbıyla tutarlı, B-33 çerçevesine uygun ("hocan önce gelir", tavsiye bağlamaz), teknik iddia yok ✅.
+- Kata sayfası Taikyoku yön düzeltmesi (bölüm 5) `guide_content.py`'de uygulanmış ✅.

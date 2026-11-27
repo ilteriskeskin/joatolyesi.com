@@ -36,8 +36,9 @@ router = APIRouter(dependencies=[Depends(waitlist_gate)])
 # Haftalık tema bloğu yalnız bu programda gösterilir (seed.WEEKS tek kaynak)
 JO_SUBURI_SLUG = "30-day-jo-suburi"
 BOKKEN_SUBURI_SLUG = "30-day-bokken-suburi"
+KARATE_KIHON_SLUG = "30-day-karate-kihon"
 # Program slug'ı -> pratik kaydının branşı (analytics DISCIPLINES ile uyumlu)
-PROGRAM_DISCIPLINE = {JO_SUBURI_SLUG: "aikijo", BOKKEN_SUBURI_SLUG: "bokken"}
+PROGRAM_DISCIPLINE = {JO_SUBURI_SLUG: "aikijo", BOKKEN_SUBURI_SLUG: "bokken", KARATE_KIHON_SLUG: "karate"}
 # Seed'deki odak adı -> aiki-jo teknik slug'ı. Slug doğrudan eşleşmiyorsa buradan;
 # burada olmayan ve katalogda da bulunmayan odaklara link verilmez.
 FOCUS_SLUG_OVERRIDES = {
@@ -207,6 +208,7 @@ async def program_detail(
         is_active=active_slug == program.slug,
         has_other_active=active_slug is not None and active_slug != program.slug,
         is_bokken=program.slug == BOKKEN_SUBURI_SLUG,
+        is_karate=program.slug == KARATE_KIHON_SLUG,
         current_day_obj=program.days[current_day - 1] if current_day else None,
     )
 

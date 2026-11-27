@@ -931,6 +931,112 @@ def _build_bokken_program_days() -> list[dict]:
     return days
 
 
+# --- Karate 30 gün programı (B-41b): metin YALNIZ docs/team/content/verified/2026-11-25-30-gun-karate-programi.md ---
+KARATE_PROGRAM_SLUG = "30-day-karate-kihon"
+
+KARATE_WEEKS = [
+    ("Stances and first strikes", "Duruşlar ve ilk teknikler"),  # gün 1-7
+    ("Stepping and reverse punch", "Adımlı ve ters yumruk"),  # gün 8-14
+    ("Blocks and front kick", "Bloklar ve mae geri"),  # gün 15-21
+    ("First kata — Taikyoku Shodan", "İlk kata — Taikyoku Shodan"),  # gün 22-28
+]
+KARATE_JOINING = ("Joining: kihon and kata", "Birleştirme: kihon ve kata")  # gün 29-30
+
+# (odak TR, focus EN); 7/14/21/28 tekrar günü
+KARATE_DAY_FOCUS = [
+    ("Zenkutsu dachi: duruşu kur, yavaş ağırlık aktarımı", "Zenkutsu dachi: set the stance, slow weight shift"),
+    ("Gedan barai: zenkutsu dachi'de, sağ-sol", "Gedan barai in zenkutsu dachi, both sides"),
+    ("Choku tsuki: yumruk ve hikite (karşı el kalçaya)", "Choku tsuki: fist and hikite"),
+    ("Choku tsuki + gedan barai, dönüşümlü", "Choku tsuki + gedan barai, alternating"),
+    ("Kiba dachi tanışma: duruşu zorlamadan kur, kısa süre sabit dur",
+     "Meet kiba dachi: set it without forcing, short holds"),
+    ("Kiba dachi'de choku tsuki; zenkutsu ile dönüşümlü",
+     "Choku tsuki in kiba dachi; alternate with zenkutsu"),
+    ("Tekrar günü (hafta 1)", "Review day (week 1)"),
+    ("Zenkutsu ısınma, sonra oi tsuki tanışma", "Warm-up, then meet oi tsuki"),
+    ("Oi tsuki: adım ve yumruk aynı anda bitsin (kime)", "Oi tsuki: foot and fist finish together (kime)"),
+    ("Oi tsuki + gedan barai, ileri-geri hat", "Oi tsuki + gedan barai along a line"),
+    ("Gyaku tsuki tanışma: duruş yerinde, kalça tam döner, arka bacak iter",
+     "Meet gyaku tsuki: stance stays, hips turn fully, back leg drives"),
+    ("Gyaku tsuki: hikite ile birlikte, yavaştan hıza", "Gyaku tsuki with hikite, slow to fast"),
+    ("Oi tsuki + gyaku tsuki, dönüşümlü", "Oi tsuki + gyaku tsuki, alternating"),
+    ("Tekrar günü (hafta 2)", "Review day (week 2)"),
+    ("Yumruk ısınma, sonra age uke tanışma", "Punch warm-up, then meet age uke"),
+    ("Age uke: kol yolu, sağ-sol", "Age uke: arm path, both sides"),
+    ("Soto uke tanışma", "Meet soto uke"),
+    ("Uchi uke tanışma", "Meet uchi uke"),
+    ("Gedan barai + üç blok, ardından yumruk", "Gedan barai + three blocks, then a punch"),
+    ("Mae geri tanışma: diz göğse, ayak topu, hızla geri çek",
+     "Meet mae geri: knee up, ball of foot, pull back quickly"),
+    ("Tekrar günü (hafta 3: bloklar, mae geri)", "Review day (week 3: blocks, mae geri)"),
+    ("Kihon ısınma (yumruk, blok, mae geri), sonra Taikyoku Shodan tanışma: yalnız gedan barai ve oi tsuki'den kurulu",
+     "Kihon warm-up, then meet Taikyoku Shodan: built only from gedan barai and oi tsuki"),
+    ("Taikyoku Shodan: H (I) şeklindeki zemin deseni (embusen), yürüyerek, teknik yapmadan",
+     "Taikyoku Shodan: walk the H (I) shaped embusen without techniques"),
+    ("Taikyoku Shodan: ilk bölüm (1-8. hareketler, ilk kiai'ye kadar), sayarak",
+     "Taikyoku Shodan: first section (moves 1-8, up to the first kiai), counting"),
+    ("Taikyoku Shodan: ikinci bölüm (9-20. hareketler, 270° dönüşten sona), sayarak",
+     "Taikyoku Shodan: second section (moves 9-20, from the 270° turn to the end), counting"),
+    ("Taikyoku Shodan: baştan sona, yavaş, sayarak", "Taikyoku Shodan: full, slow, counting"),
+    ("Taikyoku Shodan: akışla; sayma bırakılabilir", "Taikyoku Shodan: flowing; counting optional"),
+    ("Tekrar günü (hafta 4: Taikyoku Shodan)", "Review day (week 4)"),
+    ("Kihon tam sıra (duruş, yumruk, blok, mae geri) + Taikyoku Shodan",
+     "Full kihon run + Taikyoku Shodan"),
+    ("Kihon + Taikyoku Shodan, sakin tempoda; ilerlemeni kaydet",
+     "Kihon + Taikyoku Shodan, calm tempo; log your progress"),
+]
+
+
+def _build_karate_program_days() -> list[dict]:
+    days = []
+    for day_num in range(1, 31):
+        theme_en, theme_tr = KARATE_WEEKS[(day_num - 1) // 7] if day_num <= 28 else KARATE_JOINING
+        focus_tr, focus_en = KARATE_DAY_FOCUS[day_num - 1]
+        if day_num % 7 == 0:
+            title_en, title_tr = focus_en, focus_tr
+            content_tr = (
+                f"Hafta teması: {theme_tr}. Bugün tekrar günü. 5 dakika ısın (bilek, omuz, kalça, diz). "
+                "Sonra bu haftanın tekniklerini 10 dakika yavaş ve bilinçli tekrar et. "
+                "Yarı hız, tam dikkat. 5 dakika serbest hareketle bitir. "
+                "Duruşları zorlama; rahatsızlık hissedersen dur ve hocana danış."
+            )
+            content_en = (
+                f"Week theme: {theme_en}. Review day. Warm up 5 minutes (wrists, shoulders, hips, knees). "
+                "Then 10 minutes of slow, deliberate repetition of this week's techniques. "
+                "Half speed, full attention. Finish with 5 minutes of free movement. "
+                "Don't force the stances; if something feels wrong, stop and ask your teacher."
+            )
+        else:
+            title_en, title_tr = f"Focus: {focus_en}", f"Odak: {focus_tr}"
+            if day_num in (24, 25):
+                reps_tr, reps_en = "bölümü baştan sona en az 10 kez", "the section start to finish at least 10 times"
+            elif day_num in (26, 27):
+                reps_tr, reps_en = "katayı baştan sona en az 10 kez", "the kata start to finish at least 10 times"
+            else:
+                reps_tr, reps_en = "her hareket için en az 10 tekrar", "at least 10 reps per movement"
+            content_tr = (
+                f"Hafta teması: {theme_tr}. 5 dakika ısın (bilek, omuz, kalça, diz). "
+                f"Ana çalışma: {focus_tr}. Öneri: {reps_tr}; "
+                "ihtiyacın kadar set yap, son set ilkinden yavaş olsun: hızdan önce doğru form. "
+                "Duruşları zorlama; rahatsızlık hissedersen dur ve hocana danış. "
+                "Yanında hocan varsa onun çizgisi önceliklidir; hocan yoksa buradan, temelden başla. "
+                "Bitirince seansını kaydet."
+            )
+            content_en = (
+                f"Week theme: {theme_en}. Warm up 5 minutes (wrists, shoulders, hips, knees). "
+                f"Main work: {focus_en}. Suggested: {reps_en}; "
+                "do as many sets as you need, last set slower than the first: correct form before speed. "
+                "Don't force the stances; if something feels wrong, stop and ask your teacher. "
+                "If you have a teacher, follow their line; if not, start here, from the basics. "
+                "Log your session when done."
+            )
+        days.append({
+            "day_number": day_num, "title_en": title_en, "title_tr": title_tr,
+            "content_en": content_en, "content_tr": content_tr,
+        })
+    return days
+
+
 async def _seed_program(db, slug: str, fields: dict, days: list[dict]) -> None:
     """Program yalnız slug'ı yokken eklenir (idempotent); var olan programa/ilerlemeye dokunulmaz."""
     exists = (await db.execute(select(Program.id).where(Program.slug == slug))).scalar_one_or_none()
@@ -1005,6 +1111,26 @@ async def seed_content() -> None:
                 ),
             ),
             _build_bokken_program_days(),
+        )
+
+        await _seed_program(
+            db,
+            KARATE_PROGRAM_SLUG,
+            dict(
+                title_en="30-Day Karate Kihon Program",
+                title_tr="30 Günlük Karate Kihon Programı",
+                description_tr=(
+                    "Bir ay boyunca her gün yapılandırılmış karate kihon çalışması (Shotokan temelli). "
+                    "Önce duruşlar ve yumruklar, sonra bloklar ve mae geri; son haftada ilk kata Taikyoku Shodan. "
+                    "Günde yaklaşık 10-20 dakika; tekrar sayıları tavsiyedir."
+                ),
+                description_en=(
+                    "One month of daily, structured karate kihon (Shotokan-based): stances and punches first, "
+                    "then blocks and the front kick; the first kata, Taikyoku Shodan, in the last week. "
+                    "About 10-20 minutes a day; rep counts are suggestions."
+                ),
+            ),
+            _build_karate_program_days(),
         )
 
         await db.commit()
