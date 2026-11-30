@@ -1,11 +1,8 @@
-# Aktif Sprint — 2026-11-27
+# Aktif Sprint — 2026-11-30
 
-Dal: `team/sprint-2026-11-27` (`team/sprint-2026-11-26` üstünden; 11-25 ve 11-26 henüz merge edilmedi). Push, deploy ve prod erişimi yok, `.env` okunmaz.
-Planı orkestratör yazdı (kullanım tasarrufu).
+Dal: `team/sprint-2026-11-30` (`team/sprint-2026-11-29` üstünden). 4 sprint dalı (11-25, 11-26, 11-27, 11-29) merge bekliyor, bu yüzden kod işi açılmadı; yalnız içerik. Push, deploy ve prod erişimi yok, `.env` okunmaz.
+Planı orkestratör yazdı (kullanım tasarrufu). 11-29'da yarım kalan B-43a dosyaları İlteriş onayıyla 0fabd32'de commit edildi.
 
-## İş 1: B-41b kod — 30 günlük karate programı — developer → fact-checker (EN) → qa-reviewer
-Onaylı içerikten (`content/verified/2026-11-25-30-gun-karate-programi.md`) seed + `/programs` ve karate rehberinde görünürlük.
-Hipotez: karate/taekwondo arama trafiği (GSC) ilk kez bir programa bağlanır; rehberden programa geçiş artar. Ölçüt: deploy sonrası 2 haftada `30-day-karate-kihon`'a başlayan kullanıcı sayısı ve /guide/karate → /programs tıklaması.
-
-## Sonuç
-Seed + karate pratik kaydı + sitemap + 3 UI metni (TR/EN). Belgede kısaltılmış olan EN gün şablonları developer tarafından yazıldı, fact-checker ONAY (düzelterek: "Öneri: …" cümle yapısı) verdi. QA: GEÇTİ, 375px'te /programs ve program sayfası taşmasız. Testler 176 geçti. Migration yok.
+## İş 1: B-41c — 30 günlük taekwondo programı içeriği (TR) — content-writer → fact-checker
+B-41 sırasında karateden sonraki branş. Yalnız içerik; seed/kod merge sonrası.
+Hipotez: GSC gösterimlerinin büyük kısmı karate/taekwondodan geliyor; taekwondo rehberini bir programa bağlamak rehberden programa geçişi artırır. Ölçüt: kod deploy edildikten sonra 2 haftada taekwondo programına başlayan kullanıcı sayısı.
