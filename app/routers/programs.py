@@ -37,8 +37,9 @@ router = APIRouter(dependencies=[Depends(waitlist_gate)])
 JO_SUBURI_SLUG = "30-day-jo-suburi"
 BOKKEN_SUBURI_SLUG = "30-day-bokken-suburi"
 KARATE_KIHON_SLUG = "30-day-karate-kihon"
+TAEKWONDO_KIBON_SLUG = "30-day-taekwondo-kibon"
 # Program slug'ı -> pratik kaydının branşı (analytics DISCIPLINES ile uyumlu)
-PROGRAM_DISCIPLINE = {JO_SUBURI_SLUG: "aikijo", BOKKEN_SUBURI_SLUG: "bokken", KARATE_KIHON_SLUG: "karate"}
+PROGRAM_DISCIPLINE = {JO_SUBURI_SLUG: "aikijo", BOKKEN_SUBURI_SLUG: "bokken", KARATE_KIHON_SLUG: "karate", TAEKWONDO_KIBON_SLUG: "taekwondo"}
 # Seed'deki odak adı -> aiki-jo teknik slug'ı. Slug doğrudan eşleşmiyorsa buradan;
 # burada olmayan ve katalogda da bulunmayan odaklara link verilmez.
 FOCUS_SLUG_OVERRIDES = {
@@ -209,6 +210,7 @@ async def program_detail(
         has_other_active=active_slug is not None and active_slug != program.slug,
         is_bokken=program.slug == BOKKEN_SUBURI_SLUG,
         is_karate=program.slug == KARATE_KIHON_SLUG,
+        is_taekwondo=program.slug == TAEKWONDO_KIBON_SLUG,
         current_day_obj=program.days[current_day - 1] if current_day else None,
     )
 

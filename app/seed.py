@@ -1037,6 +1037,135 @@ def _build_karate_program_days() -> list[dict]:
     return days
 
 
+# --- Taekwondo 30 gün programı (B-41c): metin YALNIZ docs/team/content/verified/2026-11-30-30-gun-taekwondo-programi.md ---
+TAEKWONDO_PROGRAM_SLUG = "30-day-taekwondo-kibon"
+
+TKD_WEEKS = [
+    ("Stances and first techniques", "Duruşlar ve ilk teknikler"),  # gün 1-7
+    ("Blocks and punch combinations", "Bloklar ve yumruk birleşimleri"),  # gün 8-14
+    ("Front kick (ap chagi)", "Öne tekme (ap chagi)"),  # gün 15-21
+    ("First poomsae — Taegeuk 1", "İlk poomsae — Taegeuk 1"),  # gün 22-28
+]
+TKD_JOINING = ("Joining: basics and poomsae", "Birleştirme: temel ve poomsae")  # gün 29-30
+
+# (odak TR, focus EN); 7/14/21/28 tekrar günü
+TKD_DAY_FOCUS = [
+    ("Hazır duruşu (naranhi seogi, kibon junbi) ve ap seogi (yürüyüş duruşu): duruşu kur, yavaş ağırlık aktarımı",
+     "Ready posture (naranhi seogi, kibon junbi) and ap seogi (walking stance): set it, slow weight shift"),
+    ("Ap seogi'de adım adım yürü, sağ-sol; bakış ve duruş yüksekliği sabit",
+     "Walk in ap seogi, both sides; steady gaze and height"),
+    ("Ap gubi (ön duruş) tanışma: duruşu zorlamadan kur",
+     "Meet ap gubi (front stance): set it without forcing"),
+    ("Ap seogi ve ap gubi arasında geçiş",
+     "Transition between ap seogi and ap gubi"),
+    ("Momtong jireugi (gövdeye yumruk): yumruk yolu, yavaş",
+     "Momtong jireugi (middle punch): the punch path, slowly"),
+    ("Momtong jireugi ap seogi'de ve ap gubi'de, sağ-sol, yavaş ve kontrollü",
+     "Momtong jireugi in ap seogi and ap gubi, both sides, slow and controlled"),
+    ("Tekrar günü (hafta 1)",
+     "Review day (week 1)"),
+    ("Duruş ısınma, sonra arae makki (aşağı blok) tanışma",
+     "Stance warm-up, then meet arae makki (low block)"),
+    ("Arae makki: kol yolu, sağ-sol",
+     "Arae makki: arm path, both sides"),
+    ("Arae makki + momtong jireugi, dönüşümlü",
+     "Arae makki + momtong jireugi, alternating"),
+    ("Momtong an makki (içe gövde bloğu): tanışma ve kol yolu, sağ-sol",
+     "Momtong an makki (inward middle block): meet it, arm path, both sides"),
+    ("Eolgul makki (yukarı blok): tanışma ve kol yolu, sağ-sol",
+     "Eolgul makki (high block): meet it, arm path, both sides"),
+    ("Arae makki, momtong an makki, eolgul makki; her bloktan sonra momtong jireugi, bir hat boyunca",
+     "Low, inward middle and high block, each followed by a punch, along a line"),
+    ("Tekrar günü (hafta 2)",
+     "Review day (week 2)"),
+    ("Ap chagi için hazırlık: hafif dinamik esneme, denge, diz çekme",
+     "Prep for ap chagi: light dynamic stretching, balance, knee lift"),
+    ("Ap chagi tanışma: yavaş, alçak hedefle; diz yukarı, ayak topuyla it",
+     "Meet ap chagi: slow, low target; knee up, push with the ball of the foot"),
+    ("Ap chagi: iki bacak, geri çekiş ve ayağı yere kontrolle koyma",
+     "Ap chagi, both legs: retract and place the foot with control"),
+    ("Ap chagi: duran destek ayağında denge ve duruş yüksekliği",
+     "Ap chagi: supporting-leg balance and steady height"),
+    ("Ap chagi + momtong jireugi, dönüşümlü",
+     "Ap chagi + momtong jireugi, alternating"),
+    ("Blok + ap chagi + yumruk, kısa bir hat boyunca",
+     "Block + ap chagi + punch along a short line"),
+    ("Tekrar günü (hafta 3: bloklar, ap chagi)",
+     "Review day (week 3: blocks, ap chagi)"),
+    ("Temel ısınma (duruş, blok, yumruk, ap chagi), sonra Taegeuk 1 tanışma: bu ay çalışılan tekniklerden kurulu",
+     "Basics warm-up, then meet Taegeuk 1: built from this month's techniques"),
+    ("Taegeuk 1: zemin deseni (hat yapısı), yürüyerek, teknik yapmadan",
+     "Taegeuk 1: walk the floor pattern without techniques"),
+    ("Taegeuk 1: ilk bölüm, sayarak (bölüm sınırı kata sayfasındaki dökümden)",
+     "Taegeuk 1: first section, counting (boundary per the kata page)"),
+    ("Taegeuk 1: ikinci bölüm, sayarak",
+     "Taegeuk 1: second section, counting"),
+    ("Taegeuk 1: baştan sona, yavaş, sayarak",
+     "Taegeuk 1: full, slow, counting"),
+    ("Taegeuk 1: akışla; sayma bırakılabilir",
+     "Taegeuk 1: flowing; counting optional"),
+    ("Tekrar günü (hafta 4: Taegeuk 1)",
+     "Review day (week 4)"),
+    ("Temel tam sıra (duruş, blok, yumruk, ap chagi) + Taegeuk 1",
+     "Full basics run + Taegeuk 1"),
+    ("Temel + Taegeuk 1, sakin tempoda; ilerlemeni kaydet",
+     "Basics + Taegeuk 1, calm tempo; log your progress"),
+]
+
+
+def _build_taekwondo_program_days() -> list[dict]:
+    days = []
+    for day_num in range(1, 31):
+        theme_en, theme_tr = TKD_WEEKS[(day_num - 1) // 7] if day_num <= 28 else TKD_JOINING
+        focus_tr, focus_en = TKD_DAY_FOCUS[day_num - 1]
+        if day_num % 7 == 0:
+            title_en, title_tr = focus_en, focus_tr
+            content_tr = (
+                f"Hafta teması: {theme_tr}. Bugün tekrar günü. 5 dakika ısın (bilek, omuz, kalça, diz, ayak bileği). "
+                "Sonra bu haftanın tekniklerini 10 dakika yavaş ve bilinçli tekrar et. "
+                "Yarı hız, tam dikkat. 5 dakika serbest hareketle bitir. "
+                "Duruşları ve tekmeleri zorlama; rahatsızlık hissedersen dur ve hocana danış."
+            )
+            content_en = (
+                f"Week theme: {theme_en}. Review day. Warm up 5 minutes (wrists, shoulders, hips, knees, ankles). "
+                "Then 10 minutes of slow, deliberate repetition of this week's techniques. "
+                "Half speed, full attention. Finish with 5 minutes of free movement. "
+                "Don't force the stances or kicks; if something feels wrong, stop and ask your teacher."
+            )
+        else:
+            title_en, title_tr = f"Focus: {focus_en}", f"Odak: {focus_tr}"
+            if day_num in (24, 25):
+                reps_tr = "Öneri: bölümü baştan sona en az 10 kez; "
+                reps_en = "Suggested: the section start to finish at least 10 times; "
+            elif day_num in (26, 27):
+                reps_tr = "Öneri: poomsae'yi baştan sona en az 10 kez; "
+                reps_en = "Suggested: the poomsae start to finish at least 10 times; "
+            else:
+                reps_tr = "Her hareket için en az 10 tekrar önerilir (tekmelerde her bacak için); "
+                reps_en = "At least 10 reps per movement (per leg for kicks) is a suggestion; "
+            content_tr = (
+                f"Hafta teması: {theme_tr}. 5 dakika ısın (bilek, omuz, kalça, diz, ayak bileği). "
+                f"Ana çalışma: {focus_tr}. {reps_tr}"
+                "ihtiyacın kadar set yap, son set ilkinden yavaş olsun: hızdan önce doğru form. "
+                "Duruşları ve tekmeleri zorlama; rahatsızlık hissedersen dur ve hocana danış. "
+                "Yanında hocan varsa onun çizgisi önceliklidir; hocan yoksa buradan, temelden başla. "
+                "Bitirince seansını kaydet."
+            )
+            content_en = (
+                f"Week theme: {theme_en}. Warm up 5 minutes (wrists, shoulders, hips, knees, ankles). "
+                f"Main work: {focus_en}. {reps_en}"
+                "do as many sets as you need, last set slower than the first: correct form before speed. "
+                "Don't force the stances or kicks; if something feels wrong, stop and ask your teacher. "
+                "If you have a teacher, follow their line; if not, start here, from the basics. "
+                "Log your session when done."
+            )
+        days.append({
+            "day_number": day_num, "title_en": title_en, "title_tr": title_tr,
+            "content_en": content_en, "content_tr": content_tr,
+        })
+    return days
+
+
 async def _seed_program(db, slug: str, fields: dict, days: list[dict]) -> None:
     """Program yalnız slug'ı yokken eklenir (idempotent); var olan programa/ilerlemeye dokunulmaz."""
     exists = (await db.execute(select(Program.id).where(Program.slug == slug))).scalar_one_or_none()
@@ -1131,6 +1260,26 @@ async def seed_content() -> None:
                 ),
             ),
             _build_karate_program_days(),
+        )
+
+        await _seed_program(
+            db,
+            TAEKWONDO_PROGRAM_SLUG,
+            dict(
+                title_en="30-Day Taekwondo Beginner Program",
+                title_tr="30 Günlük Taekwondo Başlangıç Programı",
+                description_tr=(
+                    "Bir ay boyunca her gün yapılandırılmış taekwondo temel çalışması (Kukkiwon / WT temelli). "
+                    "Önce duruşlar, bloklar ve yumruk, sonra öne tekme (ap chagi); son haftada ilk poomsae Taegeuk 1 (Il Jang). "
+                    "Günde yaklaşık 10-20 dakika; tekrar sayıları tavsiyedir."
+                ),
+                description_en=(
+                    "One month of daily, structured taekwondo basics (Kukkiwon/WT-based): stances, blocks and the punch first, "
+                    "then the front kick (ap chagi); the first poomsae, Taegeuk 1 (Il Jang), in the last week. "
+                    "About 10-20 minutes a day; rep counts are suggestions."
+                ),
+            ),
+            _build_taekwondo_program_days(),
         )
 
         await db.commit()

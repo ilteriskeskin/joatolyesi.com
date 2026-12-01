@@ -907,15 +907,16 @@ PROGRAMS: dict = {
     },
     "karate": {
         "tr": [
-            "Her gün 15 dk kihon: zenkutsu'da oi/gyaku tsuki 20'şer, age/soto/gedan blok 10'ar, mae geri 20",
-            "1-4. hafta: Taikyoku Shodan'ı say-adımla ezberle (aşağıdaki adımlar)",
-            "5. haftadan sonra: her ay bir Heian katası; eskiler haftada bir tekrar",
-            "Haftada 1: kiba dachi sabit duruş (1 dk hedef) + esneklik 10 dk",
+            "1. hafta (1-7. gün): duruşlar ve ilk teknikler: zenkutsu dachi, gedan barai, choku tsuki, kiba dachi. Günde yaklaşık 10-20 dk; tekrar sayıları tavsiyedir",
+            "2-3. hafta (8-21. gün): önce adımlı ve ters yumruk (oi tsuki, gyaku tsuki), sonra bloklar (age uke, soto uke, uchi uke) ve mae geri. Her hareket için en az 10 tekrar önerilir",
+            "4. hafta (22-28. gün): programın ilk katası Taikyoku Shodan; kihon ısınmasından sonra önce yürüyerek, sonra bölüm bölüm, sonra baştan sona. 29-30. gün: kihon ve kata birleşir",
+            "Her 7. gün tekrar günüdür. Duruşları zorlama (kiba dachi'de kısa, rahat sürelerle başla); rahatsızlık hissedersen dur ve hocana danış. Program sonrası: Taikyoku'yu öğreten Shotokan dojolarında sıradaki kata genellikle Heian Shodan'dır; hocan varsa onun sırasını izle",
         ],
         "en": [
-            "Daily 15 min kihon: punches, blocks and front kicks in stance",
-            "Weeks 1-4: memorise Taikyoku Shodan step by step",
-            "Week 5+: one Heian kata per month, older ones weekly",
+            "Week 1 (days 1-7): stances and first techniques: zenkutsu dachi, gedan barai, choku tsuki, kiba dachi. About 10-20 minutes a day; rep counts are suggestions",
+            "Weeks 2-3 (days 8-21): stepping and reverse punch (oi tsuki, gyaku tsuki), then blocks (age uke, soto uke, uchi uke) and mae geri. At least 10 reps per movement is a suggestion",
+            "Week 4 (days 22-28): the program's first kata, Taikyoku Shodan: after a kihon warm-up, walk it first, then by section, then start to finish. Days 29-30: join kihon and kata",
+            "Every 7th day is a review day. Don't force the stances (short, comfortable holds in kiba dachi); if something feels wrong, stop and ask your teacher. After the program: in Shotokan dojos that teach Taikyoku, the next kata is usually Heian Shodan; if you have a teacher, follow their order",
         ],
     },
     "taekwondo": {
