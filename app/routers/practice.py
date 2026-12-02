@@ -149,9 +149,14 @@ async def dashboard_context(db: AsyncSession, user: User, request: Request | Non
     # Programa kayıtlı olmayana program kartı (kayıtlıda mevcut banner kalır)
     program_card = None
     if enrollment is None and (not settings.pro_enabled or is_pro(user)):
-        program_card = (
-            await db.execute(select(Program).where(Program.slug == "30-day-jo-suburi", Program.is_published))
-        ).scalar_one_or_none()
+        # programs.py bu modülü import ettiği için eşleme tembel alınır (tek kaynak: PROGRAM_DISCIPLINE)
+        from app.routers.programs import PROGRAM_DISCIPLINE
+
+        slug = next((s for s, d in PROGRAM_DISCIPLINE.items() if d == user.discipline), None)
+        if slug:
+            program_card = (
+                await db.execute(select(Program).where(Program.slug == slug, Program.is_published))
+            ).scalar_one_or_none()
 
     first_session_card = await _first_session_card(db, user)
     # aikijo + pratiği yok + kayıtsız: ilk seans kartı programın 1. günü olur (tek kart);
